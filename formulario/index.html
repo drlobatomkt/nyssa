@@ -109,6 +109,21 @@ form{display:grid;grid-template-columns:1fr;gap:12px}
 .field.err input,.field.err select{border-color:var(--accent-hi)}
 .field .msg{font-size:12px;color:var(--accent-hi)}
 .field .msg:empty{display:none}
+/* Segmento e faturamento como botões de toque, sem abrir lista */
+fieldset.field{border:0;margin:0;padding:0}
+fieldset.field legend{padding:0;margin-bottom:8px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.chips.two{grid-template-columns:repeat(2,1fr)}
+@media (min-width:560px){.chips.two{grid-template-columns:repeat(3,1fr)}}
+.chips label{position:relative;display:block;cursor:pointer;min-width:0;text-transform:none;letter-spacing:0}
+@media (max-width:919px){.chips span{min-height:40px;font-size:13.5px}}
+.chips input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chips span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;height:100%;padding:8px 6px;
+  background:var(--bg);border:1px solid var(--line);color:var(--fg);font:500 14px/1.2 var(--sans);transition:border-color .15s,background .15s,color .15s}
+.chips label:hover span{border-color:var(--dim)}
+.chips input:checked+span{border-color:var(--accent);background:rgba(200,90,30,.14);color:var(--fg)}
+.chips input:focus-visible+span{outline:2px solid var(--accent-hi);outline-offset:2px}
+.field.err .chips span{border-color:rgba(224,104,48,.55)}
 .submit-row{display:flex;flex-direction:column;gap:10px}
 .submit-row .btn{width:100%}
 .note{display:flex;gap:10px;align-items:center;color:var(--muted);font-size:13px}
@@ -215,30 +230,27 @@ footer img{height:20px;width:auto;opacity:.7}
             <div class="field full"><label for="f-nome">Seu nome</label><input id="f-nome" name="nome" autocomplete="name" required><span class="msg"></span></div>
             <div class="field"><label for="f-wpp">WhatsApp com DDD</label><input id="f-wpp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(32) 99999-9999" required><span class="msg"></span></div>
             <div class="field"><label for="f-insta">Instagram do restaurante</label><input id="f-insta" name="instagram" placeholder="@seurestaurante" autocapitalize="off" autocorrect="off" spellcheck="false" required><span class="msg"></span></div>
-            <div class="field"><label for="f-seg">Segmento</label>
-              <select id="f-seg" name="segmento" required>
-                <option value="" disabled selected>Selecione</option>
-                <option>Steakhouse / churrascaria</option>
-                <option>Pizzaria</option>
-                <option>Hamburgueria</option>
-                <option>Restaurante à la carte</option>
-                <option>Self-service / comida mineira</option>
-                <option>Japonês / oriental</option>
-                <option>Bar / gastrobar</option>
-                <option>Cafeteria / padaria / doceria</option>
-                <option>Outro</option>
-              </select><span class="msg"></span></div>
-            <div class="field"><label for="f-fat">Faturamento mensal</label>
-              <select id="f-fat" name="faturamento" required>
-                <option value="" disabled selected>Selecione</option>
-                <option>Até R$ 30 mil</option>
-                <option>R$ 30 mil a R$ 60 mil</option>
-                <option>R$ 60 mil a R$ 100 mil</option>
-                <option>R$ 100 mil a R$ 200 mil</option>
-                <option>R$ 200 mil a R$ 400 mil</option>
-                <option>R$ 400 mil a R$ 1 milhão</option>
-                <option>Mais de R$ 1 milhão</option>
-              </select><span class="msg"></span></div>
+            <fieldset class="field full" id="f-seg"><legend>Segmento</legend>
+              <div class="chips">
+                <label><input type="radio" name="segmento" value="Steakhouse / churrascaria"><span>Steakhouse</span></label>
+                <label><input type="radio" name="segmento" value="Pizzaria"><span>Pizzaria</span></label>
+                <label><input type="radio" name="segmento" value="Hamburgueria"><span>Hamburgueria</span></label>
+                <label><input type="radio" name="segmento" value="Restaurante à la carte"><span>À la carte</span></label>
+                <label><input type="radio" name="segmento" value="Self-service / comida mineira"><span>Self-service</span></label>
+                <label><input type="radio" name="segmento" value="Japonês / oriental"><span>Japonês</span></label>
+                <label><input type="radio" name="segmento" value="Bar / gastrobar"><span>Bar</span></label>
+                <label><input type="radio" name="segmento" value="Cafeteria / padaria / doceria"><span>Café / padaria</span></label>
+                <label><input type="radio" name="segmento" value="Outro"><span>Outro</span></label>
+              </div><span class="msg"></span></fieldset>
+            <fieldset class="field full" id="f-fat"><legend>Faturamento mensal</legend>
+              <div class="chips two">
+                <label><input type="radio" name="faturamento" value="Até R$ 30 mil"><span>Até R$ 30 mil</span></label>
+                <label><input type="radio" name="faturamento" value="R$ 30 mil a R$ 60 mil"><span>R$ 30–60 mil</span></label>
+                <label><input type="radio" name="faturamento" value="R$ 60 mil a R$ 100 mil"><span>R$ 60–100 mil</span></label>
+                <label><input type="radio" name="faturamento" value="R$ 100 mil a R$ 200 mil"><span>R$ 100–200 mil</span></label>
+                <label><input type="radio" name="faturamento" value="R$ 200 mil a R$ 400 mil"><span>R$ 200–400 mil</span></label>
+                <label><input type="radio" name="faturamento" value="Mais de R$ 400 mil"><span>Acima de R$ 400 mil</span></label>
+              </div><span class="msg"></span></fieldset>
             <div class="full submit-row">
               <button class="btn" type="submit">Quero vender mais</button>
               <p class="note"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1.1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></svg>Ao enviar, o WhatsApp da Nyssa abre com seus dados já escritos. É só mandar.</p>
@@ -382,6 +394,12 @@ function gaEvent(name, params) {
 }
 
 const $ = id => document.getElementById(id);
+// Valor do campo: texto digitado ou, nos grupos de botões, a opção marcada
+const val = id => {
+  const el = $(id);
+  if (el.tagName === 'FIELDSET') { const c = el.querySelector('input:checked'); return c ? c.value : ''; }
+  return (el.value || '').trim();
+};
 
 /* ===== Formulário ===== */
 const phone = $('f-wpp');
@@ -404,15 +422,16 @@ function setErr(id, msg) {
   f.classList.toggle('err', !!msg);
   f.querySelector('.msg').textContent = msg || '';
 }
-$('lead-form').addEventListener('input', e => { if (e.target.id) setErr(e.target.id, ''); });
-$('lead-form').addEventListener('change', e => { if (e.target.id) setErr(e.target.id, ''); });
+const fieldId = t => t.id || (t.closest('fieldset.field') || {}).id;
+$('lead-form').addEventListener('input', e => { const id = fieldId(e.target); if (id) setErr(id, ''); });
+$('lead-form').addEventListener('change', e => { const id = fieldId(e.target); if (id) setErr(id, ''); });
 
 function validate() {
   let ok = true;
   const req = { 'f-nome': 'Escreva seu nome.', 'f-insta': 'Informe o @ do restaurante.',
                 'f-seg': 'Escolha o segmento.', 'f-fat': 'Escolha a faixa de faturamento.' };
   for (const id in req) {
-    const bad = !($(id).value || '').trim();
+    const bad = !val(id);
     setErr(id, bad ? req[id] : '');
     if (bad) ok = false;
   }
@@ -430,7 +449,7 @@ function utmLine() {
 }
 
 function buildMessage() {
-  const v = id => $(id).value.trim();
+  const v = val;
   const insta = '@' + v('f-insta').replace(/^@+/, '').replace(/^https?:\/\/(www\.)?instagram\.com\//i, '').replace(/\/.*$/, '');
   return [
     'Olá, Nyssa! Quero agendar uma *reunião de planejamento estratégico* para o meu restaurante.',
@@ -455,7 +474,7 @@ $('lead-form').addEventListener('submit', e => {
   // esperando o GA confirmar o lead (ou no máximo 1,5 s) para não perder a conversão
   let gone = false;
   const go = () => { if (!gone && window.top === window.self) { gone = true; location.href = url; } };
-  gaEvent('generate_lead', { segmento: $('f-seg').value, faturamento: $('f-fat').value,
+  gaEvent('generate_lead', { segmento: val('f-seg'), faturamento: val('f-fat'),
                              transport_type: 'beacon', event_callback: () => setTimeout(go, 300) });
   $('wa-link').href = url;
   $('form-wrap').hidden = true;
