@@ -323,7 +323,7 @@ function resultado() {
     ${q ? `<section class="cad"><h2>🔒 Seu próximo estágio</h2><h3>${saida}</h3>
         <p>O que a conversa resolve para ${tp.sua}:</p>
         <ol class="pontos">${t.pontos.map(x => `<li>${x}<i aria-hidden="true"></i></li>`).join('')}</ol>
-        <p>O caminho depende dos seus números, da sua equipe e do seu cardápio, por isso ele não está nesta página. Em uma conversa gratuita, a Mirella percorre o seu Raio-X com você e mostra o que mudar na sua casa para chegar ao Estágio ${t.n + 1}.</p>
+        <p>O caminho depende dos seus números, da sua equipe e do seu cardápio, por isso ele não está nesta página. Em uma conversa gratuita, nossa equipe percorre o seu Raio-X com você e mostra o que mudar na sua casa para chegar ao Estágio ${t.n + 1}.</p>
         <a class="btn" id="cta" href="${esc(destino)}" target="_blank" rel="noopener">Quero chegar ao Estágio ${t.n + 1}</a>
         <p class="note">${CONFIG.AGENDA_URL ? 'Você escolhe o melhor horário na próxima tela.' : 'O WhatsApp abre com o seu resultado já escrito. É só enviar.'}</p></section>
       <section class="bloco caso"><h2>Quem já trabalha com a Nyssa</h2><strong>${c.num}</strong><p>${c.nome}</p><p class="note">${c.txt}</p></section>`
